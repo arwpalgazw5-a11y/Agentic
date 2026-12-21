@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Newsroom</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <p class="publication-label">AI-Generated Press</p>
+            <h1 class="publication-name">The Newsroom</h1>
+            <p class="publication-tagline">Powered by prompts. Written by you.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <article class="article-card">
+
+            <div class="article-meta">
+                <span class="article-section">Breaking News</span>
+                <span class="article-date" id="article-date"></span>
+            </div>
+
+            <div class="article-body">
+                        <p>**Title:**</p>
+        <p>*“Flipping Fear into Flavor: My First Maqlūba Triumph (and a Tiny Collapse) in Irbid”*</p>
+        <br>
+        <p>**Introduction:**</p>
+        <p>Last Friday the kitchen in my Irbid home turned into a stage, and I was the nervous chef‑performer attempting my mother’s beloved chicken, rice, and eggplant maqlūba for the very first time. The heart‑stopping moment arrived when I lifted the pot to reveal the layered masterpiece—only for a small section to tumble, exposing a brief, chaotic glimpse of the layers beneath. Yet the scent of caramelized eggplant and spiced broth won over the table, and my family devoured every bite, begging me to recreate the dish again despite the little tumble.</p>
+            </div>
+
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <p>Agentic 0x0 &mdash; Hello, World! &mdash; Discovery Piscine AI</p>
+    </footer>
+
+    <script>
+        const dateEl = document.getElementById("article-date");
+        if (dateEl) {
+            const now = new Date();
+            dateEl.textContent = now.toLocaleDateString("en-GB", {
+                weekday: "long",
+                year: "numeric",
+                month: "long",
+                day: "numeric"
+            });
+        }
+    </script>
+
+</body>
+</html>

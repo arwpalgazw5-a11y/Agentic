@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Newsroom — Front Page</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .editions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .edition-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #888;
+            margin-bottom: 0.5rem;
+        }
+        @media (max-width: 768px) {
+            .editions-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <p class="publication-label">AI-Generated Press</p>
+            <h1 class="publication-name">The Newsroom</h1>
+            <p class="publication-tagline">Powered by prompts. Written by you.</p>
+        </div>
+    </header>
+
+    <div class="editions-grid">
+
+        <article class="article-card">
+            <div class="article-meta">
+                <span class="article-section">Breaking News</span>
+                <span class="article-date" id="article-date-serious"></span>
+            </div>
+            <p class="edition-label">Serious Edition</p>
+            <div class="article-body">
+                            <p>**Title:** Flipping Tradition: My First Maqlūba in Irbid Turns a Kitchen Crisis into a Family Celebration</p>
+            <br>
+            <p>**Introduction**</p>
+            <p>The aroma of sizzling eggplant and simmering chicken drifted through my Irbid kitchen last Friday, signaling the moment I would finally attempt my mother’s legendary maqlūba. With a pot heavy enough to test any arm and a crowd of expectant relatives perched around the stove, the stakes felt as high as the dish’s towering layers.</p>
+            <br>
+            <p>**Body**</p>
+            <p>I began exactly as my mother taught me: brown the chicken pieces, fry the sliced eggplant until they turned a deep mahogany, and rinse the rice until the water ran clear. Each ingredient was layered in the pot—chicken, then rice, then vegetables—creating a mosaic that promised the perfect flip. The simmering broth, seasoned with cinnamon, allspice, and a whisper of cardamom, filled the house with a nostalgic scent that reminded me of childhood evenings at my grandparents’ table.</p>
+            <br>
+            <p>When the timer finally chimed, the real test began. I lifted the lid, steadied the pot, and with a practiced motion tried to invert the whole creation onto a serving platter. The moment the pot hit the table, a section of the rice‑eggplant tower gave way, spilling a few grains and a stray slice of chicken onto the floor. A collective gasp rose from the gathered family, but the tension dissolved quickly as my sister reached for a wooden spoon and began scooping the remaining layers back together.</p>
+            <br>
+            <p>Instead of disappointment, the mishap sparked a spontaneous, communal effort. My aunt fetched a clean cloth, my brother fetched a second pot, and we all pitched in, rearranging the broken bits into a new, albeit slightly lopsided, maqlūba. The dish, once a symbol of flawless execution, became a testament to resilience and the joy of shared labor. By the time we sat down, the flavors were no less authentic; the caramelized eggplant still sang, the chicken remained tender, and the rice held its fragrant perfume.</p>
+            <br>
+            <p>**Closing Quote**</p>
+            <p>“Seeing you turn a kitchen slip into a family moment reminded me why maqlūba isn’t just a dish—it’s a story we write together,” my mother said, her eyes crinkling with pride as we lifted our forks.</p>
+            </div>
+        </article>
+
+        <article class="article-card">
+            <div class="article-meta">
+                <span class="article-section">Satirical Section</span>
+                <span class="article-date" id="article-date-satirical"></span>
+            </div>
+            <p class="edition-label">Satirical Edition</p>
+            <div class="article-body">
+                            <p>**Title:** *Local Amateur Attempts Traditional Upside‑Down Meal, Survives Minor Structural Collapse*</p>
+            <br>
+            <p>**Introduction**</p>
+            <p>Last Friday, an aspiring home chef in Irbid decided to test the limits of his culinary confidence by preparing maqluba for his family. He adhered strictly to his mother’s time‑worn formula—chicken, rice, and eggplant—while maintaining a realistic expectation of inevitable drama.</p>
+            <br>
+            <p>**Body**</p>
+            <p>The preparation proceeded with textbook precision: the chicken was browned, the rice was rinsed, and the eggplant was sliced, all under the watchful gaze of relatives who had apparently rehearsed their expressions of supportive indifference. The pot, a sturdy vessel that had seen better days, was assembled layer by layer, each ingredient obediently following the script handed down through generations.</p>
+            <br>
+            <p>The true climax arrived when the chef attempted the ceremonial inversion, a maneuver that has historically been described as “the moment of truth” in culinary folklore. In a display of controlled anxiety, he lifted the pot, only to witness a modest portion of the assembly surrender to gravity and scatter across the kitchen floor. The incident was recorded in the family’s collective memory as “a minor structural failure.”</p>
+            <br>
+            <p>Despite the brief architectural setback, the remaining contents settled into a recognizably layered silhouette once the pot was set down. The family, demonstrating an impressive capacity for culinary forgiveness, consumed the entire dish without comment and, in a move that could be interpreted as either genuine appreciation or polite encouragement, requested a repeat performance.</p>
+            <br>
+            <p>**Closing Quote**</p>
+            <p>“Nothing says ‘I love you’ like asking for a second round of a dish that almost turned into a kitchen renovation project,” remarked the chef’s aunt, with the same enthusiasm one reserves for weather reports.</p>
+            </div>
+        </article>
+
+    </div>
+
+    <footer class="site-footer">
+        <p>Agentic 0x0 &mdash; Hello, World! &mdash; Discovery Piscine AI</p>
+    </footer>
+
+    <script>
+        const opts = { weekday: "long", year: "numeric", month: "long", day: "numeric" };
+        const dateStr = new Date().toLocaleDateString("en-GB", opts);
+        document.getElementById("article-date-serious").textContent   = dateStr;
+        document.getElementById("article-date-satirical").textContent = dateStr;
+    </script>
+
+</body>
+</html>
