@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Newsroom — Front Page</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .editions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .edition-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #888;
+            margin-bottom: 0.5rem;
+        }
+        @media (max-width: 768px) {
+            .editions-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <p class="publication-label">AI-Generated Press</p>
+            <h1 class="publication-name">The Newsroom</h1>
+            <p class="publication-tagline">Powered by prompts. Written by you.</p>
+        </div>
+    </header>
+
+    <div class="editions-grid">
+
+        <article class="article-card">
+            <div class="article-meta">
+                <span class="article-section">Breaking News</span>
+                <span class="article-date" id="article-date-serious"></span>
+            </div>
+            <p class="edition-label">Serious Edition</p>
+            <div class="article-body">
+                            <p>**Title:** When the Pot Turns: My First Maqlūba Flip in Irbid</p>
+            <br>
+            <p>**Introduction**</p>
+            <p>The kitchen in my family home in Irbid smelled of caramelized eggplant and simmering chicken broth, a familiar scent that promised a traditional feast. Yet as the final minutes ticked down, the real test was about to begin: the dramatic, upside‑down reveal of the maqlūba that would decide whether my first solo attempt would be a triumph or a tumble.</p>
+            <br>
+            <p>**Body**</p>
+            <p>I set the pot on the stove early Friday afternoon, layering thinly sliced eggplant, marinated chicken pieces, and fragrant, washed rice exactly as my mother has done for generations. The vegetables sizzled, the chicken released its juices, and I watched the rice absorb the broth, turning a golden amber that hinted at the depth of flavor to come. The ritual of seasoning—cumin, allspice, a pinch of cinnamon—was a quiet conversation with my past, each spice a word from my mother’s kitchen.</p>
+            <br>
+            <p>When the timer finally chimed, the real performance began. I covered the heavy, earthenware pot with a large serving tray, steadied my hands, and, in front of my skeptical but supportive family, gave the pot a decisive flip. For a heartbeat the whole kitchen held its breath; the rice, chicken, and eggplant rose like a towering cake, glossy and intact. Then, as the tray settled, a corner of the pot gave way and a few grains slipped, the structure wobbling just enough to reveal the inevitable imperfection.</p>
+            <br>
+            <p>The moment could have turned the evening into a comedy of errors, but my family’s reaction was anything but. My father, eyes crinkling with pride, lifted a spoonful and declared the flavors “as authentic as my mother’s.” My younger sister, who had been watching the flip with wide eyes, giggled and offered to help scoop the remaining rice, insisting that the “cracks” added character. We ate together, the dish’s slightly uneven layers a reminder that tradition lives not only in flawless presentation but in the willingness to try, stumble, and keep serving.</p>
+            <br>
+            <p>By the time the plates were cleared, the conversation had shifted from the mishap to the memories the dish evoked—family gatherings in my grandparents’ courtyard, the aroma of eggplant frying over open fire, the comfort of a hearty, one‑pot meal after a long day. The experience reinforced a simple truth: maqlūba is as much about community as it is about cooking, and a little imperfection can make the story richer.</p>
+            <br>
+            <p>**Closing Quote**</p>
+            <p>“Seeing you flip that pot reminded me of the first time I tried it with my own mother,” my father said, his voice steady. “It’s not the perfect shape that matters, but the love you pour into it—and you did that in abundance.”</p>
+            </div>
+        </article>
+
+        <article class="article-card">
+            <div class="article-meta">
+                <span class="article-section">Satirical Section</span>
+                <span class="article-date" id="article-date-satirical"></span>
+            </div>
+            <p class="edition-label">Satirical Edition</p>
+            <div class="article-body">
+                            <p>**Title:** *Local Amateur Attempts Gravity‑Defying Maqluba, Family Declares Victory Over Culinary Chaos*</p>
+            <br>
+            <p>**Introduction:**</p>
+            <p>Last Friday, a resident of Irbid embarked on a culinary pilgrimage by preparing maqluba for his family for the very first time. Armed with his mother’s time‑tested formula of chicken, rice, and eggplant, he set out to demonstrate that tradition can be both honored and mildly jeopardized in a single evening. The highlight of the affair was a pot‑flipping maneuver that, according to eyewitnesses, bordered on performance art.</p>
+            <br>
+            <p>**Body:**</p>
+            <br>
+            <p>The kitchen was arranged with the clinical precision of a laboratory, each ingredient measured and labeled as if the outcome were a controlled experiment rather than a family dinner. The chicken was browned, the rice rinsed, and the eggplant sliced, all under the watchful eyes of relatives who appeared both supportive and mildly skeptical.</p>
+            <br>
+            <p>When the moment arrived to invert the pot—a ritual that, in the annals of Middle Eastern cuisine, is often likened to a culinary tightrope walk—the protagonist approached the stove with the solemnity of a man about to launch a spacecraft. The flip itself proceeded as expected: the pot rose, the lid lifted, and a portion of the layered masterpiece succumbed to gravity’s indifferent pull.</p>
+            <br>
+            <p>Despite the partial collapse, the remaining structure retained enough integrity to be served, and the family, displaying a remarkable capacity for culinary forgiveness, consumed the dish in its imperfect form. Their reaction was measured, consisting of polite nods and an unhurried request for a repeat performance, as if the earlier mishap were merely a minor footnote in an otherwise flawless narrative.</p>
+            <br>
+            <p>In the aftermath, the kitchen resembled a modest battlefield: stray grains of rice littered the floor, a few stray eggplant skins lay abandoned, and the pot itself bore the faint scars of its ambitious inversion. Yet the atmosphere remained calm, a testament to the family’s confidence that any future attempts would be equally “successful.”</p>
+            <br>
+            <p>**Closing Quote:**</p>
+            <p>“My mother’s recipe survived the flip, my ego survived the flop, and we all survived the dinner,” said the cook, noting that the next maqluba would be “even more structurally sound, if that’s even possible.”</p>
+            </div>
+        </article>
+
+    </div>
+
+    <footer class="site-footer">
+        <p>Agentic 0x0 &mdash; Hello, World! &mdash; Discovery Piscine AI</p>
+    </footer>
+
+    <script>
+        const opts = { weekday: "long", year: "numeric", month: "long", day: "numeric" };
+        const dateStr = new Date().toLocaleDateString("en-GB", opts);
+        document.getElementById("article-date-serious").textContent   = dateStr;
+        document.getElementById("article-date-satirical").textContent = dateStr;
+    </script>
+
+</body>
+</html>
