@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aroob | AI Toolkit Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">A<span>.</span></div>
+            <div class="header-content">
+                <h1>Aroob</h1>
+                <p>My toolkit helps me understand 42 subjects and prepare for peer-evaluations.</p>
+            </div>
+        </header>
+
+        <!-- Skills Collection -->
+        <section class="section">
+            <div class="section-heading">
+                <span class="section-label">MY KNOWLEDGE BASE</span>
+                <h2>My SKILLS.md Collection</h2>
+                <p>Six specialized skills that support my learning and professional development.</p>
+            </div>
+
+            <div class="skills-grid">
+
+                <div class="skill-card">
+                    <div class="skill-number">01</div>
+                    <h3>Journalist</h3>
+                    <p>Researches information and creates clear, engaging content.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-number">02</div>
+                    <h3>HR Recruiter</h3>
+                    <p>Reviews candidates and evaluates professional qualifications.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-number">03</div>
+                    <h3>Communications</h3>
+                    <p>Improves professional communication and message delivery.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-number">04</div>
+                    <h3>Sales</h3>
+                    <p>Develops persuasive communication and sales strategies.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-number">05</div>
+                    <h3>42 Subject Explainer</h3>
+                    <p>Explains technical subjects in simple, understandable steps.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-number">06</div>
+                    <h3>Peer-Eval Coach</h3>
+                    <p>Helps prepare for peer evaluations with structured guidance.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Tools Section -->
+        <section class="section">
+            <div class="section-heading">
+                <span class="section-label">MY APPLICATIONS</span>
+                <h2>My Tools</h2>
+                <p>Practical AI-powered tools built to support my 42 learning journey.</p>
+            </div>
+
+            <div class="tools-grid">
+
+                <!-- Tool 01 -->
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon">01</div>
+                        <span class="tool-status">ACTIVE</span>
+                    </div>
+
+                    <h3>42 Subject Explainer</h3>
+                    <p>
+                        Understand 42 subjects through clear explanations,
+                        structured learning steps, and practical examples.
+                    </p>
+
+                    <!-- TOOL_01_OUTPUT_START -->
+        <p dir="auto">Goal</p>
+        <p dir="auto">Create a workflow that reads prospect profiles from clients.txt, feeds them to an AI to generate personalized outreach emails, and documents the process in SKILLS.md and README.md for each exercise. Handle missing or outdated data and submit the required files in the specified folder structure.</p>
+        <p dir="auto">Files to submit</p>
+        <p dir="auto">SKILLS.md, README.md, outreach.py</p>
+        <p dir="auto">Steps</p>
+        <p dir="auto">1. Read the three prospect profiles from clients.txt.</p>
+        <p dir="auto">2. Write a system prompt that never invents information and optionally acknowledges outdated data.</p>
+        <p dir="auto">3. Build a user prompt template that inserts each {client_profile}.</p>
+        <p dir="auto">4. Run outreach.py to generate emails and automatically create index.html.</p>
+        <p dir="auto">5. Update SKILLS.md and README.md with prompts, results, and reflections for each exercise.</p>
+        <p dir="auto">6. Organize all files in the agent3/ex00‑ex03 folder structure and ensure the .env key is accessible for testing.</p>
+        <p dir="auto">Common mistakes</p>
+        <p dir="auto">Forgetting to include the “do not invent” constraint, causing the AI to hallucinate details. Using more than 8 lines or omitting required details in the email. Editing index.html manually, which will be overwritten by the script. Not placing the .env file where the script can read the API key. Overwriting previous SKILLS.md files instead of appending new sections.</p>
+        <p dir="auto">Question</p>
+        <p dir="auto">What constraint must you add to the system prompt to prevent the AI from inventing information?</p>
+        <!-- TOOL_01_OUTPUT_END -->
+
+                </div>
+
+                <!-- Tool 02 -->
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon">02</div>
+                        <span class="tool-status">ACTIVE</span>
+                    </div>
+
+                    <h3>Peer-Eval Coach</h3>
+                    <p>
+                        Prepare for peer evaluations by understanding
+                        project requirements and practicing explanations.
+                    </p>
+
+                    <!-- TOOL_02_OUTPUT_START -->
+<p>1) What does the function script_folder() return?</p>
+        <p>Hint: Look at os.path calls.</p>
+        <p>2) How does load_env() locate the .env file?</p>
+        <p>Hint: It checks two possible paths.</p>
+        <p>3) Which part of the code ensures the API key is valid before making a request?</p>
+        <p>Hint: Search for a function that checks GROQ_API_KEY.</p>
+        <p>4) In clean_output, how are Markdown emphasis markers removed without affecting the text inside them?</p>
+        <p>Hint: Notice the regular expression used.</p>
+        <p>5) How does inject_into_dashboard replace the placeholder section in the HTML file?</p>
+        <p>Hint: Observe the start/end tags and the regex substitution.</p>
+        <!-- TOOL_02_OUTPUT_END -->
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>Built by Aroob <span>•</span> Learning, Building, Improving.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

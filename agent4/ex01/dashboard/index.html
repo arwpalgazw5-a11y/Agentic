@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My AI Toolkit</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <div class="tool-card">
+            <h3 class="tool-name">Tool 01: 42 Subject Explainer</h3>
+            <div class="tool-output">
+                <!-- TOOL_01_OUTPUT_START -->
+        <p dir="auto">Goal</p>
+        <p dir="auto">Create a workflow that reads prospect profiles from clients.txt, feeds each profile to an AI via a Python script, and generates personalized outreach emails without inventing information. Document your prompts and results in SKILLS.md and README.md for each exercise and submit the required files.</p>
+        <p dir="auto">Files to submit</p>
+        <p dir="auto">ex00/SKILLS.md, ex00/README.md, ex01/SKILLS.md, ex01/README.md, ex02/outreach.py, ex02/SKILLS.md, ex02/README.md, ex03/outreach.py, ex03/SKILLS.md, ex03/README.md</p>
+        <p dir="auto">Steps</p>
+        <p dir="auto">1. Read the three profiles in clients.txt and understand their fields.</p>
+        <p dir="auto">2. Write a system prompt that forbids inventing data and handles possible outdated information.</p>
+        <p dir="auto">3. Create a user‑prompt template that inserts {client_profile} and references at least two details.</p>
+        <p dir="auto">4. Run outreach.py for each exercise, generating emails displayed in index.html.</p>
+        <p dir="auto">5. Update SKILLS.md and README.md with the prompts used and the email results.</p>
+        <p dir="auto">6. Organize the folder structure as described and submit the listed files.</p>
+        <p dir="auto">Common mistakes</p>
+        <p dir="auto">- Forgetting the “do not invent any information” constraint, causing hallucinated details.</p>
+        <p dir="auto">- Editing index.html manually, which will be overwritten by the script.</p>
+        <p dir="auto">- Omitting the .env file or placing the API key incorrectly, preventing the script from accessing the AI.</p>
+        <p dir="auto">- Overwriting previous SKILLS.md files instead of creating new ones for each exercise.</p>
+        <p dir="auto">- Not handling missing fields, leading the AI to guess or ignore required information.</p>
+        <p dir="auto">Question</p>
+        <p dir="auto">What must you explicitly forbid the AI to do when generating each outreach email?</p>
+        <!-- TOOL_01_OUTPUT_END -->
+            </div>
+        </div>
+    </main>
+</body>
+</html>

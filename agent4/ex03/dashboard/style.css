@@ -1,0 +1,287 @@
+
+/* =========================
+   General Settings
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #0b1120;
+    --card-background: #151f32;
+    --card-hover: #1b2940;
+    --accent: #3b82f6;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --border: #263449;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+    padding: 55px 0 25px;
+}
+
+/* =========================
+   Header
+========================= */
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 35px;
+    margin-bottom: 65px;
+    background: var(--card-background);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.logo {
+    width: 75px;
+    height: 75px;
+    min-width: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent);
+    border-radius: 18px;
+    font-size: 35px;
+    font-weight: bold;
+    color: white;
+}
+
+.logo span {
+    color: #bfdbfe;
+}
+
+.header-content h1 {
+    font-size: 34px;
+    margin-bottom: 5px;
+}
+
+.header-content p {
+    color: var(--text-secondary);
+    font-size: 15px;
+}
+
+/* =========================
+   Sections
+========================= */
+
+.section {
+    margin-bottom: 65px;
+}
+
+.section-heading {
+    margin-bottom: 28px;
+}
+
+.section-label {
+    display: inline-block;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.section-heading h2 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* =========================
+   Skills Cards
+========================= */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.skill-card {
+    background: var(--card-background);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 25px;
+    transition: 0.3s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+    background: var(--card-hover);
+}
+
+.skill-number {
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.skill-card h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.skill-card p {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+/* =========================
+   Tools Cards
+========================= */
+
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.tool-card {
+    background: var(--card-background);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    transition: 0.3s ease;
+}
+
+.tool-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+}
+
+.tool-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.tool-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(59, 130, 246, 0.15);
+    color: var(--accent);
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.tool-status {
+    color: #60a5fa;
+    background: rgba(59, 130, 246, 0.12);
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.tool-card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.tool-card p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* =========================
+   Footer
+========================= */
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 25px 0;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+footer span {
+    color: var(--accent);
+    padding: 0 5px;
+}
+
+/* =========================
+   Responsive Design
+========================= */
+
+@media (max-width: 850px) {
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 92%;
+        padding-top: 25px;
+    }
+
+    .header {
+        padding: 22px;
+        gap: 15px;
+        margin-bottom: 45px;
+    }
+
+    .logo {
+        width: 55px;
+        height: 55px;
+        min-width: 55px;
+        font-size: 26px;
+    }
+
+    .header-content h1 {
+        font-size: 26px;
+    }
+
+    .header-content p {
+        font-size: 12px;
+    }
+
+    .section-heading h2 {
+        font-size: 23px;
+    }
+
+    .skills-grid,
+    .tools-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skill-card,
+    .tool-card {
+        padding: 22px;
+    }
+
+}

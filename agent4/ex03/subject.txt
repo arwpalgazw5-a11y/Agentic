@@ -1,0 +1,436 @@
+DISCOVERY PISCINE
+Agentic 3x0 — Feed the
+Machine
+42 AMMAN
+CONTENTS
+1
+Foreword
+2 Introduction
+3
+API Setup
+4 Exercise 00: Data vs. Invention
+5
+Exercise 01: Reading the Room
+6 Exercise 02: First Email in Code
+7
+Exercise 03: Three Clients, No Excuses
+8
+Going Further
+9 Submission and peer-evaluation
+2
+Discovery Piscine — 42 Amman
+Generic emails get ignored. Your job: give the AI real data about each prospect and make it write
+something they would actually reply to.
+1
+FOREWORD
+“Garbage in, garbage out.”
+Timnit Gebru
+Founder, DAIR Institute
+Former co-lead, Ethical AI team at Google
+Timnit Gebru spent years studying what happens when AI systems are trained on bad data. Biased hiring
+tools. Facial recognition that fails on darker skin tones. Language models that reproduce the worst of the
+internet.
+Her research was not about algorithms. It was about inputs. The model does not choose what it learns from.
+It absorbs whatever you feed it, and reproduces it at scale.
+In 2020, she co-authored a paper about the risks of large language models that her employer asked her to
+retract. She refused. She was fired. She went on to found the Distributed AI Research Institute, dedicated to
+studying the social implications of AI systems and the data they are built on.
+Her work carries a simple but uncomfortable truth: an AI is only as good as what you give it. Feed it
+incomplete context, it produces incomplete output. Feed it biased data, it reproduces bias at scale. Feed it
+nothing, it invents.
+Garbage in, garbage out.
+What you feed the machine matters. Today you feed it something real. And you discover what that changes.
+2 INTRODUCTION
+The postings went live. The sales team, watching from across the floor, sent a message that same afternoon:
+they have a different problem on their hands.
+You are a sales representative at a software company. Part of the job is outreach: identifying prospects,
+understanding their situation, and writing an email that shows you actually did your homework. Done well, it
+opens a conversation. Done generically, it goes straight to spam.
+Your manager just handed you a list of three warm leads — people who have already shown interest. They
+need personalized emails by tomorrow. 
+“Not templates. Something that shows we actually know who
+they are and what they need.”
+3
+Discovery Piscine — 42 Amman
+Three clients. Three different industries. Three different problems to solve. One generic prompt will not cut it
+for all of them. The AI can write all three — but only if you give it the right information about each person,
+automatically, without pasting anything by hand. That is what this project teaches you to do.
+What you will learn:
+Read an external file and pass its content to the AI.
+Understand why data produces better results than invented context.
+Handle edge cases: missing, incomplete, or outdated information.
+Build a small automated workflow that runs on real input.
+What is provided in the base project:
+outreach.py — a Python script that reads 
+in.
+index.html + 
+clients.txt and calls the API. It has two sections to fill
+style.css — a page that displays the generated emails in your browser.
+clients.txt — 3 prospect profiles as they would come from a CRM export: raw, minimal, and
+intentionally varied.
+SKILLS.md — a template to fill in progressively as you complete each exercise.
+Exercises 00 and 01 use your AI directly in the browser. No API key needed. Before starting Exercise 02,
+follow the steps in the API Setup chapter below.
+3 API SETUP
+Exercises 00 and 01 use your AI of choice directly in your browser: no account, no API key, nothing to
+install. Open the tool you prefer and start working.
+Exercises 02 and 03 require calling an AI from Python code. For those, you need a free Groq API key — a
+token that lets your script talk to an AI model. Follow the steps below before starting Exercise 02.
+WARNING
+Groq's free tier is generous and does not require a credit card. Exercise 02 uses 1
+request. Exercise 03 uses up to 6. Write your prompts carefully before running — each
+retry costs a request.
+Step 1, Create your Groq account.
+Go to 
+console.groq.com and create a free account. No credit card required. If you already have one
+from a previous project, skip to Step 2.
+Step 2, Get your API key.
+In your Groq console, go to API Keys and create a new key. Copy it — you will not be able to see it again.
+4
+Discovery Piscine — 42 Amman
+Step 3, Store your key safely.
+In your project folder (the folder that contains all your 
+ex0X/ directories), create a file named 
+.env and
+add the following line:
+GROQ_API_KEY=your_key_here
+Never share your API key with anyone. Do not commit it to git, do not paste it in a chat.
+Step 4, Done.
+The script reads the key automatically — from your project folder or from the exercise folder itself. No need
+to copy it between exercises.
+TIP
+If you run into any issue during setup: account creation, key configuration, or the script
+not finding your key — do not stay blocked. Ask a member of the organisation for help.
+That is what they are here for.
+Browser tool setup.
+Exercise 01 asks you to set a system prompt directly in your AI tool. Not all browser interfaces expose this
+field in the same place — here is where to find it in the two recommended free tools:
+Claude.ai (recommended): Click Projects in the left sidebar 
+→
+ create a new project 
+→
+ paste your
+system prompt into the Project instructions field. Every message you send inside that project uses
+those instructions as the system prompt.
+Google AI Studio (
+aistudio.google.com , free): Open a Chat prompt 
+→
+ click the clipboard icon in
+the right panel to reveal the System instructions field 
+→
+ paste your system prompt there. Type your
+user message in the chat area below.
+TIP
+If you already have access to a paid tool (ChatGPT Plus, OpenAI Playground, Mistral Pro),
+you can use it too — look for a System, Instructions, or Persona field before the chat
+input. The two options above are simply the easiest free routes.
+4 EXERCISE 00: DATA VS. INVENTION
+DATA VS. INVENTION
+Files to submit
+SKILLS.md README.md
+Allowed
+All
+Three profiles are sitting in 
+clients.txt , waiting. Before you touch any code, you need to see what the
+difference actually looks like between an email written blind and one built from real data.
+5
+Discovery Piscine — 42 Amman
+6 Discovery Piscine — 42 Amman
+Open your AI of choice in the browser and run these two tests. No API needed.
+Test A — no data, generic prompt:
+You are a sales representative at a software company.
+Write a short outreach email for a prospect
+in the healthcare industry.
+Test B — with real data:
+You are a sales representative at a software company.
+Here is the profile of a prospect:
+Company: MediCare Solutions
+Industry: Healthcare
+Size: 120 employees
+Current tools: Excel, paper-based patient records
+Pain point: No centralized patient data system, heavy manual workload
+Contact: Sophie Nguyen, Operations Manager
+Note: Looking for a solution before their Q3 audit.
+Write a short outreach email addressed to Sophie Nguyen.
+Reference at least 2 specific details from her profile.
+Do not invent any information that is not in the profile.
+Deliverable: Create a new SKILLS.md and a README.md for this project.
+In README.md , add a section ## Data vs Invention and paste the full result of both tests.
+In SKILLS.md , add a section ## Data vs Invention with:
+In 3 sentences: which specific details from the profile appeared in Test B, and why that makes the email
+more effective.
+In 1 sentence: what would happen if you removed the instruction “Do not invent any information that is
+not in the profile”?
+TIP
+Would you reply to Test A if you received it at work? And Test B? The difference you feel
+as a recipient is exactly why personalization matters — and why the data you feed the AI
+matters.
+WARNING
+This is a new SKILLS.md . Do not overwrite your files from the previous projects. You
+now have SKILLS.md files from 4 distinct projects. All of them will be on display at the
+end of the week.
+5 EXERCISE 01: READING THE ROOM
+READING THE ROOM
+Files to submit
+SKILLS.md README.md
+Allowed
+All
+Test A went to the trash. Test B got a reply. But feeding the AI a profile without constraints is still not enough
+— it can still invent when information is missing. Before you automate anything, get one email exactly right.
+Copy your 
+SKILLS.md and 
+README.md from 
+ex00/ into 
+Open 
+ex01/ .
+clients.txt from the base project and read all 3 prospect profiles carefully. Notice how they are
+structured and how different they are from each other.
+Open your AI of choice in the browser and run these 3 steps on the first profile in 
+clients.txt .
+Step 1 — understand what you have.
+Paste the first profile and ask:
+Here is a prospect profile. List all the information you can extract
+from it as labeled fields, one per line.
+Step 2 — write a targeted email.
+Now ask:
+Using only the information in this profile, write a 5-line outreach email.
+Reference at least 2 specific details. Do not invent anything.
+Step 3 — add the constraint.
+Set this as your system prompt and run Step 2 again:
+You are a sales representative. You never invent client information.
+You only use what is explicitly provided. If a field is missing,
+acknowledge it naturally without making something up.
+Deliverable: Update your 
+SKILLS.md and your 
+README.md .
+In 
+README.md , add a section 
+## Reading the Room with the result of Step 2 without the system prompt,
+then the result of Step 2 with the system prompt.
+In 
+SKILLS.md , add a section 
+## Reading the Room with:
+In 2 sentences: what changed between the two results, and why the constraint “do not invent” matters in
+a sales context.
+7
+Discovery Piscine — 42 Amman
+TIP
+What happens if you give the AI a profile with a missing field? Try removing the contact
+name from the profile before Step 2. Does the AI invent one, leave it out, or handle it
+gracefully? The answer depends on your system prompt.
+6 EXERCISE 02: FIRST EMAIL IN CODE
+FIRST EMAIL IN CODE
+Files to submit
+outreach.py SKILLS.md README.md
+Allowed
+All
+The prompt works, but you have three clients and a deadline. Pasting each profile by hand is not how this
+scales — time to make the script do it.
+Copy 
+outreach.py , 
+clients.txt , 
+index.html , and 
+ex02/ folder. Copy your 
+SKILLS.md and 
+style.css from the base project into your
+README.md from 
+ex01/ . Your 
+.env file needs to be in
+your project folder or in 
+ex02/ — see the API Setup chapter. This script reads 
+clients.txt
+automatically. You do not paste anything by hand. It has two sections to fill in: a system prompt and a user
+prompt template.
+Notice the user prompt template already has a placeholder 
+{client_profile} where the client data is
+inserted automatically. Like 
+{job_brief} in 
+posting.py from the previous project, it is replaced at
+runtime — except this time the data comes from 
+clients.txt , not from something you typed by hand.
+Your job: write the instructions around that placeholder.
+Your task: process the first client in 
+clients.txt and display the generated email in 
+The email must:
+Be addressed to the correct contact by name.
+Reference at least 2 specific details from their profile.
+Be 5 to 8 lines maximum.
+End with a clear call to action.
+Not invent any information not in the profile.
+Run the script:
+python3 outreach.py
+index.html .
+Deliverable: Add a section 
+## First Email to your 
+SKILLS.md with:
+In 2 sentences: what would the email look like if the client data was not passed to the AI?
+8
+Discovery Piscine — 42 Amman
+Add a section 
+## First Email to your 
+README.md with:
+Your 
+SYSTEM_PROMPT (paste it here).
+Your 
+USER_PROMPT_TEMPLATE (paste it here).
+WARNING
+index.html is generated automatically by the script on each run. Do not edit it by
+hand — your changes will be overwritten. Keep the client data input short: if profiles are
+too long, you may hit token limits. Efficient prompts use only the data they need.
+Need to understand or modify 
+outreach.py ? Open your AI of choice in the browser, paste the script, and
+describe what you want changed. Copy the result back into your file. No API needed for this.
+7 EXERCISE 03: THREE CLIENTS, NO EXCUSES
+THREE CLIENTS, NO EXCUSES
+Files to submit
+outreach.py SKILLS.md README.md
+Allowed
+All
+One client down. Two to go — and they are nothing like the first one.
+Copy your 
+outreach.py , 
+clients.txt , 
+from 
+ex02/ into 
+index.html , 
+ex03/ . Modify 
+style.css , 
+SKILLS.md , and 
+README.md
+outreach.py to loop through all 3 client profiles in 
+clients.txt
+and display all 3 emails in 
+index.html , one after the other.
+The 3 clients are from very different industries with very different pain points. If the emails feel like the same
+template with names swapped in, your prompting is not good enough. Each one must feel written for that
+person.
+The emails go out. An hour later, one of the prospects replies — but something is off. They mention they
+changed roles 3 months ago and the pain point you referenced no longer applies to them. Your data was
+outdated.
+Your manager reads the reply and asks: 
+“How do we handle this going forward? Can we add
+something to the system prompt that acknowledges the data might not be current?”
+Update your system prompt to handle the possibility that the client data might be outdated. The AI should
+acknowledge this naturally in the email — not as an apology, not as a disclaimer.
+Both versions must be visible in 
+index.html : the original emails and the updated version that handles data
+uncertainty.
+At the peer-evaluation, you will be asked to open 
+clients.txt , point to 2 specific details in one profile,
+and show exactly where those details appear in the generated email. Prepare for that.
+9
+Discovery Piscine — 42 Amman
+Deliverable: Update your 
+SKILLS.md with a section 
+## Three Clients No Excuses containing:
+In 2 sentences: how the AI handled the uncertainty, and whether the email still felt natural.
+3 tips for writing a prompt that produces genuinely personalized content from data, written as if
+teaching a colleague.
+Add a section 
+## Three Clients No Excuses to your 
+README.md with:
+Which client was hardest to write for and why.
+The system prompt addition you used to handle outdated data (paste it).
+TIP
+WARNING
+Read all 3 emails as if you were the recipient. Which one would you actually reply to?
+What makes it more convincing than the others? Note your answer — your reviewer will
+ask you this question.
+3 clients in 2 versions means up to 6 API calls. Write and review both system prompts
+before running anything.
+outreach.py contains the full 
+HTML_TEMPLATE . To display two versions side by side, add a second
+placeholder to the template and a second 
+generate_html call. Use your AI to help modify the script if
+needed: paste it in the browser and describe what you want.
+8 GOING FURTHER
+You do not need any of this to complete the project. But what you built today has names that open up a
+much larger field. If you want to explore, start here.
+Grounding — giving an AI access to real, specific data rather than relying on what it learned during
+training. What you did today with 
+clients.txt is a simple form of grounding.
+RAG (Retrieval-Augmented Generation) — a technique where a system retrieves relevant data from a
+source and injects it into the prompt before calling the AI. The more sophisticated version of what you
+built.
+Context window — the maximum amount of text an AI can process in a single call. Search for this to
+understand one of the fundamental constraints of working with language models.
+Hallucination — when an AI confidently generates incorrect information because it has no access to
+real data. What you witnessed in Exercise 00 when you gave it nothing to work with.
+AI agent — the term for a system that reads data, makes decisions, and takes actions. What you built
+today is a minimal version. Search for it to see where it leads.
+You are one project away from understanding what all of this adds up to.
+10
+Discovery Piscine — 42 Amman
+9 SUBMISSION AND PEER-EVALUATION
+In your 
+discovery_piscine folder, create a new 
+agent3 folder and place your work inside it, following
+this structure:
+agent3/
+ex00/
+SKILLS.md
+README.md
+ex01/
+SKILLS.md
+README.md
+ex02/
+outreach.py
+clients.txt
+style.css
+SKILLS.md
+README.md
+ex03/
+outreach.py
+clients.txt
+style.css
+SKILLS.md
+README.md
+clients.txt and 
+style.css are copied from the base project — you did not write them, but they must
+be present for the peer evaluation to run. 
+index.html is generated automatically each time you run the
+script. Your 
+.env file (with your API key) is not submitted, but it must be accessible on your machine so the
+reviewer can run 
+outreach.py — place it in your project folder or in each exercise folder.
+Each 
+SKILLS.md is updated through that exercise, building on the previous one.
+There is one peer-evaluation at the end of the project, covering all exercises together. Your reviewer
+will come to your station once you have completed everything.
+You will be asked to:
+Run 
+ex03/outreach.py and show all emails in 
+with data uncertainty handling).
+Open 
+index.html , including both versions (original and
+clients.txt , point to 2 specific details in one profile, and show exactly where those details
+appear in the generated email.
+Explain what you added to your system prompt to handle outdated data, and show the difference
+between the two versions.
+Open your 
+README.md files and walk through your test results, the prompts you used, and your
+observations.
+Walk through your 
+SKILLS.md files and explain your choices.
+Explain what you changed in 
+outreach.py in Exercise 02 to produce the email, and whether you used
+your AI to help modify the script.
+11
+Discovery Piscine — 42 Amman
+Read one of your 3 tips and explain what you tried that led you to write it.
+Explain how you modified 
+outreach.py to loop through all 3 clients in Exercise 03, and whether you
+used your AI to help.
+TIP
+Before the peer-evaluation, re-read all your 
+SKILLS.md and 
+README.md files. Make
+sure you can explain every result, every prompt choice, and every decision you
+documented. Your reviewer will ask you to walk through both.
+WARNING
+Do not delete your 
+SKILLS.md files from the previous projects. In the next one, all four
+— journalist, HR recruiter, communications officer, sales representative — will be on
+display. And for the first time, you will build something for yourself.
+12
+Discovery Piscine — 42 Amman
